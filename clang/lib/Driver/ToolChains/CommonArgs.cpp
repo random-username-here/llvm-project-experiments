@@ -2237,6 +2237,9 @@ void tools::AddRunTimeLibs(const ToolChain &TC, const Driver &D,
     break;
   }
 
+  if (Args.hasArg(options::OPT_fvisualize))
+    CmdArgs.push_back(TC.getCompilerRTArgString(Args, "viz"));
+
   // On Android, the unwinder uses dl_iterate_phdr (or one of
   // dl_unwind_find_exidx/__gnu_Unwind_Find_exidx on arm32) from libdl.so. For
   // statically-linked executables, these functions come from libc.a instead.

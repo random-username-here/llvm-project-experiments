@@ -7922,6 +7922,9 @@ void Clang::ConstructJob(Compilation &C, const JobAction &JA,
        DebugInfoKind != llvm::codegenoptions::NoDebugInfo))
     CmdArgs.push_back("-D__GCC_HAVE_DWARF2_CFI_ASM=1");
 
+  if (Args.hasArg(options::OPT_fvisualize))
+    CmdArgs.push_back("-fvisualize");
+
   if (Arg *A = Args.getLastArg(options::OPT_fsymbol_partition_EQ)) {
     std::string Str = A->getAsString(Args);
     if (!TC.getTriple().isOSBinFormatELF())

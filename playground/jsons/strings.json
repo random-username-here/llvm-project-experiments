@@ -1,0 +1,818 @@
+{
+  "modules": [
+    {
+      "name": "../playground/samples/strings.cpp",
+      "functions": [
+        {
+          "id": 94237155221160,
+          "name": "main",
+          "demangled": "main",
+          "implemented": true,
+          "runs": [
+            {"begin": 1, "end": 25, "caller": null, "callerFunction": null}
+          ],
+          "args": [
+            
+          ],
+          "entry": 94237170250416,
+          "blocks": [
+            {
+              "id": 94237170250416,
+              "idx": 0,
+              "name": "entry",
+              "uses": [],
+              "enteredAt": [2],
+              "instructions": [
+                {
+                  "id": 94237168860624,
+                  "idx": 0,
+                  "vreg": "retval",
+                  "instName": "alloca",
+                  "repr": "%retval = alloca i32, align 4",
+                  "uses": [94237170226960],
+                  "vals": [{"value": "0x7ffeb458e23c", "time": 3}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94237168187056,
+                  "idx": 1,
+                  "vreg": "agg.tmp",
+                  "instName": "alloca",
+                  "repr": "%agg.tmp = alloca %\"class.std::basic_string_view\", align 8",
+                  "uses": [94237156339904, 94237162354240, 94237158178176],
+                  "vals": [{"value": "0x7ffeb458e228", "time": 4}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94237170226960,
+                  "idx": 2,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i32 0, ptr %retval, align 4",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94237168860624
+                  ]
+                },
+                {
+                  "id": 94237158178176,
+                  "idx": 3,
+                  "vreg": "<badref>",
+                  "instName": "call",
+                  "repr": "call void @_ZNSt17basic_string_viewIcSt11char_traitsIcEEC2EPKc(ptr noundef nonnull align 8 dereferenceable(16) %agg.tmp, ptr noundef @.str) #7",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    94237168187056,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237162354240,
+                  "idx": 4,
+                  "vreg": "%0",
+                  "instName": "getelementptr",
+                  "repr": "%0 = getelementptr inbounds { i64, ptr }, ptr %agg.tmp, i32 0, i32 0",
+                  "uses": [94237168149984],
+                  "vals": [{"value": "0x7ffeb458e228", "time": 5}],
+                  "instArgs": [
+                    94237168187056,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237168149984,
+                  "idx": 5,
+                  "vreg": "%1",
+                  "instName": "load",
+                  "repr": "%1 = load i64, ptr %0, align 8",
+                  "uses": [94237157836928],
+                  "vals": [{"value": "12", "time": 6}],
+                  "instArgs": [
+                    94237162354240
+                  ]
+                },
+                {
+                  "id": 94237156339904,
+                  "idx": 6,
+                  "vreg": "%2",
+                  "instName": "getelementptr",
+                  "repr": "%2 = getelementptr inbounds { i64, ptr }, ptr %agg.tmp, i32 0, i32 1",
+                  "uses": [94237168859312],
+                  "vals": [{"value": "0x7ffeb458e230", "time": 7}],
+                  "instArgs": [
+                    94237168187056,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237168859312,
+                  "idx": 7,
+                  "vreg": "%3",
+                  "instName": "load",
+                  "repr": "%3 = load ptr, ptr %2, align 8",
+                  "uses": [94237157836928],
+                  "vals": [{"value": "0x559be2dae004", "time": 8}],
+                  "instArgs": [
+                    94237156339904
+                  ]
+                },
+                {
+                  "id": 94237157836928,
+                  "idx": 8,
+                  "vreg": "<badref>",
+                  "instName": "call",
+                  "repr": "call void @_ZL3logSt17basic_string_viewIcSt11char_traitsIcEE(i64 %1, ptr %3)",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    94237168149984,
+                    94237168859312,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237169053696,
+                  "idx": 9,
+                  "vreg": "<badref>",
+                  "instName": "ret",
+                  "repr": "ret i32 0",
+                  "uses": [],
+                  "vals": [{"value": "0", "time": 24}],
+                  "instArgs": [
+                    null
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 94237169650808,
+          "name": "_ZL3logSt17basic_string_viewIcSt11char_traitsIcEE",
+          "demangled": "log(std::basic_string_view<char, std::char_traits<char> >)",
+          "implemented": true,
+          "runs": [
+            {"begin": 11, "end": 23, "caller": 94237157836928, "callerFunction": "main"}
+          ],
+          "args": [
+            {
+              "id": 94237170986544,
+              "idx": 0,
+              "name": "Str.coerce0",
+              "uses": [94237170683760],
+              "vals": [{"value": "12", "time": 9}]
+            },
+            {
+              "id": 94237170986584,
+              "idx": 1,
+              "name": "Str.coerce1",
+              "uses": [94237171259872],
+              "vals": [{"value": "0x559be2dae004", "time": 10}]
+            }
+          ],
+          "entry": 94237167705504,
+          "blocks": [
+            {
+              "id": 94237167705504,
+              "idx": 0,
+              "name": "entry",
+              "uses": [],
+              "enteredAt": [12],
+              "instructions": [
+                {
+                  "id": 94237168861936,
+                  "idx": 0,
+                  "vreg": "Str",
+                  "instName": "alloca",
+                  "repr": "%Str = alloca %\"class.std::basic_string_view\", align 8",
+                  "uses": [94237165012576, 94237159036832, 94237161982480],
+                  "vals": [{"value": "0x7ffeb458e1f0", "time": 13}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94237168864560,
+                  "idx": 1,
+                  "vreg": "agg.tmp",
+                  "instName": "alloca",
+                  "repr": "%agg.tmp = alloca %\"class.std::basic_string_view\", align 8",
+                  "uses": [94237157902928, 94237157838528, 94237165012576],
+                  "vals": [{"value": "0x7ffeb458e1e0", "time": 14}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94237161982480,
+                  "idx": 2,
+                  "vreg": "%0",
+                  "instName": "getelementptr",
+                  "repr": "%0 = getelementptr inbounds { i64, ptr }, ptr %Str, i32 0, i32 0",
+                  "uses": [94237170683760],
+                  "vals": [{"value": "0x7ffeb458e1f0", "time": 15}],
+                  "instArgs": [
+                    94237168861936,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237170683760,
+                  "idx": 3,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i64 %Str.coerce0, ptr %0, align 8",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94237161982480
+                  ]
+                },
+                {
+                  "id": 94237159036832,
+                  "idx": 4,
+                  "vreg": "%1",
+                  "instName": "getelementptr",
+                  "repr": "%1 = getelementptr inbounds { i64, ptr }, ptr %Str, i32 0, i32 1",
+                  "uses": [94237171259872],
+                  "vals": [{"value": "0x7ffeb458e1f8", "time": 16}],
+                  "instArgs": [
+                    94237168861936,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237171259872,
+                  "idx": 5,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store ptr %Str.coerce1, ptr %1, align 8",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94237159036832
+                  ]
+                },
+                {
+                  "id": 94237165012576,
+                  "idx": 6,
+                  "vreg": "<badref>",
+                  "instName": "call",
+                  "repr": "call void @llvm.memcpy.p0.p0.i64(ptr align 8 %agg.tmp, ptr align 8 %Str, i64 16, i1 false)",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    94237168864560,
+                    94237168861936,
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237157838528,
+                  "idx": 7,
+                  "vreg": "%2",
+                  "instName": "getelementptr",
+                  "repr": "%2 = getelementptr inbounds { i64, ptr }, ptr %agg.tmp, i32 0, i32 0",
+                  "uses": [94237168861280],
+                  "vals": [{"value": "0x7ffeb458e1e0", "time": 17}],
+                  "instArgs": [
+                    94237168864560,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237168861280,
+                  "idx": 8,
+                  "vreg": "%3",
+                  "instName": "load",
+                  "repr": "%3 = load i64, ptr %2, align 8",
+                  "uses": [94237167708112],
+                  "vals": [{"value": "12", "time": 18}],
+                  "instArgs": [
+                    94237157838528
+                  ]
+                },
+                {
+                  "id": 94237157902928,
+                  "idx": 9,
+                  "vreg": "%4",
+                  "instName": "getelementptr",
+                  "repr": "%4 = getelementptr inbounds { i64, ptr }, ptr %agg.tmp, i32 0, i32 1",
+                  "uses": [94237168863248],
+                  "vals": [{"value": "0x7ffeb458e1e8", "time": 19}],
+                  "instArgs": [
+                    94237168864560,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237168863248,
+                  "idx": 10,
+                  "vreg": "%5",
+                  "instName": "load",
+                  "repr": "%5 = load ptr, ptr %4, align 8",
+                  "uses": [94237167708112],
+                  "vals": [{"value": "0x559be2dae004", "time": 20}],
+                  "instArgs": [
+                    94237157902928
+                  ]
+                },
+                {
+                  "id": 94237167708112,
+                  "idx": 11,
+                  "vreg": "call",
+                  "instName": "call",
+                  "repr": "%call = call noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_St17basic_string_viewIS3_S4_E(ptr noundef nonnull align 8 dereferenceable(8) @_ZSt4cout, i64 %3, ptr %5)",
+                  "uses": [94237155728464],
+                  "vals": [{"value": "0x7f3f1d8cf480", "time": 21}],
+                  "instArgs": [
+                    null,
+                    94237168861280,
+                    94237168863248,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237155728464,
+                  "idx": 12,
+                  "vreg": "call1",
+                  "instName": "call",
+                  "repr": "%call1 = call noundef nonnull align 8 dereferenceable(8) ptr @_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c(ptr noundef nonnull align 8 dereferenceable(8) %call, i8 noundef signext 10)",
+                  "uses": [],
+                  "vals": [{"value": "0x7f3f1d8cf480", "time": 22}],
+                  "instArgs": [
+                    94237167708112,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94237170806992,
+                  "idx": 13,
+                  "vreg": "<badref>",
+                  "instName": "ret",
+                  "repr": "ret void",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 94237167731144,
+          "name": "_ZNSt17basic_string_viewIcSt11char_traitsIcEEC2EPKc",
+          "demangled": "std::basic_string_view<char, std::char_traits<char> >::basic_string_view(char const*)",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237167731280,
+              "idx": 0,
+              "name": "this",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237167731320,
+              "idx": 1,
+              "name": "__str",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237167707000,
+          "name": "_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c",
+          "demangled": "std::basic_ostream<char, std::char_traits<char> >& std::operator<< <std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char)",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237170986352,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237170986392,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237160638424,
+          "name": "_ZStlsIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_St17basic_string_viewIS3_S4_E",
+          "demangled": "std::basic_ostream<char, std::char_traits<char> >& std::operator<< <char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, std::basic_string_view<char, std::char_traits<char> >)",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237170684176,
+              "idx": 0,
+              "name": "__os",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237170684216,
+              "idx": 1,
+              "name": "__str.coerce0",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237170684256,
+              "idx": 2,
+              "name": "__str.coerce1",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237160638568,
+          "name": "llvm.memcpy.p0.p0.i64",
+          "demangled": "llvm.memcpy.p0.p0.i64",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237164596448,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237164596488,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237164596528,
+              "idx": 2,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237164596568,
+              "idx": 3,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237164919032,
+          "name": "_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l",
+          "demangled": "std::basic_ostream<char, std::char_traits<char> >& std::__ostream_insert<char, std::char_traits<char> >(std::basic_ostream<char, std::char_traits<char> >&, char const*, long)",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237157917488,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237157917528,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237157917568,
+              "idx": 2,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237171846312,
+          "name": "_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4dataEv",
+          "demangled": "std::basic_string_view<char, std::char_traits<char> >::data() const",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237170601584,
+              "idx": 0,
+              "name": "this",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237171846584,
+          "name": "_ZNKSt17basic_string_viewIcSt11char_traitsIcEE4sizeEv",
+          "demangled": "std::basic_string_view<char, std::char_traits<char> >::size() const",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237170994352,
+              "idx": 0,
+              "name": "this",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237171861352,
+          "name": "_ZNSt11char_traitsIcE6lengthEPKc",
+          "demangled": "std::char_traits<char>::length(char const*)",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237171856224,
+              "idx": 0,
+              "name": "__s",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237171865736,
+          "name": "__gxx_personality_v0",
+          "demangled": "__gxx_personality_v0",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            
+          ]
+        },
+        {
+          "id": 94237171866456,
+          "name": "__clang_call_terminate",
+          "demangled": "__clang_call_terminate",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237171260496,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237171868280,
+          "name": "__cxa_begin_catch",
+          "demangled": "__cxa_begin_catch",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237162703968,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237171868424,
+          "name": "_ZSt9terminatev",
+          "demangled": "std::terminate()",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            
+          ]
+        },
+        {
+          "id": 94237171858216,
+          "name": "strlen",
+          "demangled": "strlen",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237165152784,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237156005512,
+          "name": "__viz_registerModule",
+          "demangled": "__viz_registerModule",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237168165648,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237156660568,
+          "name": "__viz_logValue_int64",
+          "demangled": "__viz_logValue_int64",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237160628640,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237160628680,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237156676648,
+          "name": "__viz_logValue_ptr",
+          "demangled": "__viz_logValue_ptr",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237167697536,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237167697576,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237170978136,
+          "name": "__viz_enterFunction",
+          "demangled": "__viz_enterFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237157836240,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237156310424,
+          "name": "__viz_exitFunction",
+          "demangled": "__viz_exitFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237160628736,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94237160628776,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237170975752,
+          "name": "__viz_enterBlock",
+          "demangled": "__viz_enterBlock",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237157066944,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94237164596232,
+          "name": "__viz_callFunction",
+          "demangled": "__viz_callFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94237168165696,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

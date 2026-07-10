@@ -69,6 +69,7 @@
 #include "llvm/Transforms/Instrumentation/AddressSanitizerOptions.h"
 #include "llvm/Transforms/Instrumentation/BoundsChecking.h"
 #include "llvm/Transforms/Instrumentation/DataFlowSanitizer.h"
+#include "llvm/Transforms/Instrumentation/DataFlowViz.h"
 #include "llvm/Transforms/Instrumentation/GCOVProfiler.h"
 #include "llvm/Transforms/Instrumentation/HWAddressSanitizer.h"
 #include "llvm/Transforms/Instrumentation/InstrProfiling.h"
@@ -772,6 +773,13 @@ static void addSanitizers(const Triple &TargetTriple,
   }
 }
 
+static void addVisualizators(const Triple &TargetTriple, const LangOptions &LangOpts, PassBuilder &PB) {
+  auto VizCallback = [&](ModulePassManager &MPM, OptimizationLevel Level) {
+    MPM.addPass(DataFlowViz());
+  };
+  PB.registerOptimizerLastEPCallback(VizCallback);
+}
+
 void EmitAssemblyHelper::RunOptimizationPipeline(
     BackendAction Action, std::unique_ptr<raw_pwrite_stream> &OS,
     std::unique_ptr<llvm::ToolOutputFile> &ThinLinkOS, BackendConsumer *BC) {
@@ -1000,6 +1008,8 @@ void EmitAssemblyHelper::RunOptimizationPipeline(
     if (!IsThinLTOPostLink) {
       addSanitizers(TargetTriple, CodeGenOpts, LangOpts, PB);
       addKCFIPass(TargetTriple, LangOpts, PB);
+      if (CodeGenOpts.EnableVisualizers)
+        addVisualizators(TargetTriple, LangOpts, PB);
     }
 
     if (std::optional<GCOVOptions> Options =
