@@ -2,8 +2,6 @@
 // Not part of LLVM project, this is an experimental file.
 // SPDX-License-Identifier: WTFPL
 //===----------------------------------------------------------------------===//
-#include "llvm/Transforms/Instrumentation/DataFlowViz.h"
-#include "llvm/ADT/STLExtras.h"
 #include "llvm/Demangle/Demangle.h"
 #include "llvm/IR/Analysis.h"
 #include "llvm/IR/Constants.h"
@@ -11,10 +9,11 @@
 #include "llvm/IR/LLVMContext.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Verifier.h"
-#include "llvm/RtData/Instrumentation/DataFlowViz.h"
+#include "llvm/RtData/DataFlowViz.h"
 #include "llvm/RtData/RtData.h"
+#include "llvm/Transforms/Instrumentation/DataFlowViz.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
-#define DEBUG_TYPE "data-flow-viz"
+
 using namespace llvm;
 
 namespace {
@@ -55,15 +54,15 @@ struct Procedures {
     }
 
     void generateBlocksAndOps(Function &Func, viz::Function *SFunc, DenseMap<Instruction*, viz::Instruction*> &InstMap) {
-        auto *SBlockSeq = Data.sequence<viz::BasicBlock>(Func.size());
+        auto *SBlockSeq = Data.ptrSequence<viz::BasicBlock>(Func.size());
         for (auto [Idx, Block] : enumerate(Func)) {
             auto SBlock = SBlockSeq->at(Idx) = Data.write(viz::BasicBlock {
                 .Id = (uintptr_t) &Block,
                 .Idx = Idx,
                 .Name = Data.string(Block.getNameOrAsOperand()),
                 .Parent = SFunc,
-                .Insts = Data.sequence<viz::Instruction>(Block.size()),
-                .Uses = Data.sequence<viz::Instruction>(Block.getNumUses())
+                .Insts = Data.ptrSequence<viz::Instruction>(Block.size()),
+                .Uses = Data.ptrSequence<viz::Instruction>(Block.getNumUses())
             });
             if (Block.isEntryBlock())
                 SFunc->Entry = SBlock;
@@ -78,8 +77,8 @@ struct Procedures {
                     .Repr = Data.string(std::string_view(Str).substr(Str.find_first_not_of(" "))),
                     .InstName = Data.string(Inst.getOpcodeName()),
                     .Vreg = Data.string(Inst.getNameOrAsOperand()),
-                    .Uses = Data.sequence<viz::Instruction>(Inst.getNumUses()),
-                    .InstArgs = Data.sequence<viz::Instruction>(Inst.getNumOperands())
+                    .Uses = Data.ptrSequence<viz::Instruction>(Inst.getNumUses()),
+                    .InstArgs = Data.ptrSequence<viz::Instruction>(Inst.getNumOperands())
                 });
                 SBlock->Insts->at(InstIdx) = SInst;
                 InstMap[&Inst] = SInst;
@@ -111,7 +110,7 @@ struct Procedures {
 
     void generateArgDeps(Function &Func, viz::Function *SFunc, const DenseMap<Instruction*, viz::Instruction*> &InstMap) {
         for (auto [Idx, Arg, SArg] : enumerate(Func.args(), *SFunc->Args)) {
-            auto *SSeq = Data.sequence<viz::Instruction>(Arg.getNumUses());
+            auto *SSeq = Data.ptrSequence<viz::Instruction>(Arg.getNumUses());
             SArg->Uses = SSeq;
             for (auto [UseIdx, Dep] : enumerate(Arg.uses())) {
                 auto *User = dyn_cast_or_null<Instruction>(Dep.getUser());
@@ -120,7 +119,7 @@ struct Procedures {
         }
     }
     
-    void generateTracking(IRBuilder<> *Ir, Value *Instr, rtdata::Runtime<viz::ValueRecords> *Vals) {
+    void generateTracking(IRBuilder<> *Ir, Value *Instr, rtdata::Runtime *Vals) {
         if (Instr->getType()->isIntegerTy()) {
             auto *AsInt64 = Ir->CreateSExt(Instr, Int64Ty);
             Ir->CreateCall(Int64ValueHook, {bufPtr(Vals), AsInt64});
@@ -175,7 +174,7 @@ struct Procedures {
     bool isStdFunc(Function &Func) {
         auto Name = demangle(Func.getName());
         auto Ref = StringRef(Name);
-        return Ref.starts_with("std::") || Ref.starts_with("__clang");
+        return Ref.starts_with("std::") || Ref.starts_with("__");
     }
 
     viz::Function *handleFunction(Function &Func, viz::Module *SMod) {
@@ -188,7 +187,7 @@ struct Procedures {
             .Entry = nullptr,
         });
 
-        auto *SArgSeq = Data.sequence<viz::FunctionArgument>(Func.arg_size());
+        auto *SArgSeq = Data.ptrSequence<viz::FunctionArgument>(Func.arg_size());
         for (auto [Idx, Arg] : enumerate(Func.args())) {
             SArgSeq->at(Idx) = Data.write(viz::FunctionArgument {
                 .Id = (uintptr_t) &Arg,
@@ -254,9 +253,6 @@ struct Procedures {
     }
 
     void run() {
-        //Mod.print(errs(), nullptr);
-        //errs() << "\n-------------------------------\n\n";
-        
         setupTypes();
         setupHooks();
     
@@ -267,12 +263,12 @@ struct Procedures {
             nullptr
         );
 
-        auto *SMod = Data.alloc<viz::Module>(); // must be created, to be first in buffer
+        auto *SMod = Data.create<viz::Module>(); // must be created, to be first in buffer
         SMod->FormatVersion = Data.string(viz::HeaderVersion);
         SMod->FileName = Data.string(Mod.getSourceFileName());
         memcpy(SMod->Magic, "viz-rtdt", 8);
 
-        auto *SFuncsSeq = Data.sequence<viz::Function>(Mod.size());
+        auto *SFuncsSeq = Data.ptrSequence<viz::Function>(Mod.size());
         for (auto [Idx, Func] : enumerate(Mod.functions()))
             SFuncsSeq->at(Idx) = handleFunction(Func, SMod);
         SMod->Funcs = SFuncsSeq; 
@@ -295,8 +291,6 @@ struct Procedures {
         Ir.CreateCall(ModRegisterHook, { FilledBuffer });
         Ir.CreateRetVoid();
         appendToGlobalCtors(Mod, InitFunc, 65535);
-
-        //Mod.print(errs(), nullptr);
     }
 };
 
