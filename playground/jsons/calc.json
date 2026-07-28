@@ -1,0 +1,470 @@
+{
+  "modules": [
+    {
+      "name": "../playground/samples/calc.c",
+      "functions": [
+        {
+          "id": 94267446661016,
+          "name": "main",
+          "demangled": "main",
+          "implemented": true,
+          "runs": [
+            {"begin": 1, "end": 59, "caller": null, "callerFunction": null}
+          ],
+          "args": [
+            
+          ],
+          "entry": 94267447481024,
+          "blocks": [
+            {
+              "id": 94267447481024,
+              "idx": 0,
+              "name": "entry",
+              "uses": [],
+              "enteredAt": [2],
+              "instructions": [
+                {
+                  "id": 94267447604544,
+                  "idx": 0,
+                  "vreg": "retval",
+                  "instName": "alloca",
+                  "repr": "%retval = alloca i32, align 4",
+                  "uses": [94267447624992],
+                  "vals": [{"value": "0x7fffc4b0164c", "time": 3}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447624992,
+                  "idx": 1,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i32 0, ptr %retval, align 4",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94267447604544
+                  ]
+                },
+                {
+                  "id": 94267447481536,
+                  "idx": 2,
+                  "vreg": "call",
+                  "instName": "call",
+                  "repr": "%call = call noundef i32 @_ZL4funcii(i32 noundef 3, i32 noundef 4)",
+                  "uses": [94267447859712],
+                  "vals": [{"value": "11", "time": 16}],
+                  "instArgs": [
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447481856,
+                  "idx": 3,
+                  "vreg": "call1",
+                  "instName": "call",
+                  "repr": "%call1 = call noundef i32 @_ZL4funcii(i32 noundef 5, i32 noundef 6)",
+                  "uses": [94267447859712],
+                  "vals": [{"value": "17", "time": 29}],
+                  "instArgs": [
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447859712,
+                  "idx": 4,
+                  "vreg": "call2",
+                  "instName": "call",
+                  "repr": "%call2 = call noundef i32 @_ZL4funcii(i32 noundef %call, i32 noundef %call1)",
+                  "uses": [94267447860128],
+                  "vals": [{"value": "45", "time": 42}],
+                  "instArgs": [
+                    94267447481536,
+                    94267447481856,
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447859936,
+                  "idx": 5,
+                  "vreg": "call3",
+                  "instName": "call",
+                  "repr": "%call3 = call noundef i32 @_ZL4funcii(i32 noundef 3, i32 noundef 4)",
+                  "uses": [94267447860128],
+                  "vals": [{"value": "11", "time": 55}],
+                  "instArgs": [
+                    null,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447860128,
+                  "idx": 6,
+                  "vreg": "add",
+                  "instName": "add",
+                  "repr": "%add = add nsw i32 %call2, %call3",
+                  "uses": [94267447860512],
+                  "vals": [{"value": "56", "time": 56}],
+                  "instArgs": [
+                    94267447859712,
+                    94267447859936
+                  ]
+                },
+                {
+                  "id": 94267447860512,
+                  "idx": 7,
+                  "vreg": "call4",
+                  "instName": "call",
+                  "repr": "%call4 = call i32 (ptr, ...) @printf(ptr noundef @.str, i32 noundef %add)",
+                  "uses": [],
+                  "vals": [{"value": "3", "time": 57}],
+                  "instArgs": [
+                    null,
+                    94267447860128,
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447860832,
+                  "idx": 8,
+                  "vreg": "<badref>",
+                  "instName": "ret",
+                  "repr": "ret i32 0",
+                  "uses": [],
+                  "vals": [{"value": "0", "time": 58}],
+                  "instArgs": [
+                    null
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 94267447225192,
+          "name": "printf",
+          "demangled": "printf",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94267447485888,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94267447481128,
+          "name": "_ZL4funcii",
+          "demangled": "func(int, int)",
+          "implemented": true,
+          "runs": [
+            {"begin": 6, "end": 15, "caller": 94267447481536, "callerFunction": "main"},
+            {"begin": 19, "end": 28, "caller": 94267447481856, "callerFunction": "main"},
+            {"begin": 32, "end": 41, "caller": 94267447859712, "callerFunction": "main"},
+            {"begin": 45, "end": 54, "caller": 94267447859936, "callerFunction": "main"}
+          ],
+          "args": [
+            {
+              "id": 94267447862848,
+              "idx": 0,
+              "name": "A",
+              "uses": [94267447866960],
+              "vals": [{"value": "3", "time": 4}, {"value": "5", "time": 17}, {"value": "11", "time": 30}, {"value": "3", "time": 43}]
+            },
+            {
+              "id": 94267447862888,
+              "idx": 1,
+              "name": "B",
+              "uses": [94267447870784],
+              "vals": [{"value": "4", "time": 5}, {"value": "6", "time": 18}, {"value": "17", "time": 31}, {"value": "4", "time": 44}]
+            }
+          ],
+          "entry": 94267447573360,
+          "blocks": [
+            {
+              "id": 94267447573360,
+              "idx": 0,
+              "name": "entry",
+              "uses": [],
+              "enteredAt": [7, 20, 33, 46],
+              "instructions": [
+                {
+                  "id": 94267447752576,
+                  "idx": 0,
+                  "vreg": "A.addr",
+                  "instName": "alloca",
+                  "repr": "%A.addr = alloca i32, align 4",
+                  "uses": [94267447872592, 94267447866960],
+                  "vals": [{"value": "0x7fffc4b0160c", "time": 8}, {"value": "0x7fffc4b0160c", "time": 21}, {"value": "0x7fffc4b0160c", "time": 34}, {"value": "0x7fffc4b0160c", "time": 47}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447480832,
+                  "idx": 1,
+                  "vreg": "B.addr",
+                  "instName": "alloca",
+                  "repr": "%B.addr = alloca i32, align 4",
+                  "uses": [94267447872720, 94267447870784],
+                  "vals": [{"value": "0x7fffc4b01608", "time": 9}, {"value": "0x7fffc4b01608", "time": 22}, {"value": "0x7fffc4b01608", "time": 35}, {"value": "0x7fffc4b01608", "time": 48}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447866960,
+                  "idx": 2,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i32 %A, ptr %A.addr, align 4",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94267447752576
+                  ]
+                },
+                {
+                  "id": 94267447870784,
+                  "idx": 3,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i32 %B, ptr %B.addr, align 4",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94267447480832
+                  ]
+                },
+                {
+                  "id": 94267447872592,
+                  "idx": 4,
+                  "vreg": "%0",
+                  "instName": "load",
+                  "repr": "%0 = load i32, ptr %A.addr, align 4",
+                  "uses": [94267447872960],
+                  "vals": [{"value": "3", "time": 10}, {"value": "5", "time": 23}, {"value": "11", "time": 36}, {"value": "3", "time": 49}],
+                  "instArgs": [
+                    94267447752576
+                  ]
+                },
+                {
+                  "id": 94267447872720,
+                  "idx": 5,
+                  "vreg": "%1",
+                  "instName": "load",
+                  "repr": "%1 = load i32, ptr %B.addr, align 4",
+                  "uses": [94267447860976],
+                  "vals": [{"value": "4", "time": 11}, {"value": "6", "time": 24}, {"value": "17", "time": 37}, {"value": "4", "time": 50}],
+                  "instArgs": [
+                    94267447480832
+                  ]
+                },
+                {
+                  "id": 94267447860976,
+                  "idx": 6,
+                  "vreg": "mul",
+                  "instName": "mul",
+                  "repr": "%mul = mul nsw i32 %1, 2",
+                  "uses": [94267447872960],
+                  "vals": [{"value": "8", "time": 12}, {"value": "12", "time": 25}, {"value": "34", "time": 38}, {"value": "8", "time": 51}],
+                  "instArgs": [
+                    94267447872720,
+                    null
+                  ]
+                },
+                {
+                  "id": 94267447872960,
+                  "idx": 7,
+                  "vreg": "add",
+                  "instName": "add",
+                  "repr": "%add = add nsw i32 %0, %mul",
+                  "uses": [94267447873264],
+                  "vals": [{"value": "11", "time": 13}, {"value": "17", "time": 26}, {"value": "45", "time": 39}, {"value": "11", "time": 52}],
+                  "instArgs": [
+                    94267447872592,
+                    94267447860976
+                  ]
+                },
+                {
+                  "id": 94267447873264,
+                  "idx": 8,
+                  "vreg": "<badref>",
+                  "instName": "ret",
+                  "repr": "ret i32 %add",
+                  "uses": [],
+                  "vals": [{"value": "11", "time": 14}, {"value": "17", "time": 27}, {"value": "45", "time": 40}, {"value": "11", "time": 53}],
+                  "instArgs": [
+                    94267447872960
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 94267447875032,
+          "name": "__viz_registerModule",
+          "demangled": "__viz_registerModule",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94267447663520,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94267447875176,
+          "name": "__viz_logValue_int64",
+          "demangled": "__viz_logValue_int64",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94267446663104,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94267446663144,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94267447487352,
+          "name": "__viz_logValue_ptr",
+          "demangled": "__viz_logValue_ptr",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94267446666720,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94267446666760,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94267447600504,
+          "name": "__viz_enterFunction",
+          "demangled": "__viz_enterFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94267447663568,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94267447600744,
+          "name": "__viz_exitFunction",
+          "demangled": "__viz_exitFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94267446663296,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94267446663336,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94267447600984,
+          "name": "__viz_enterBlock",
+          "demangled": "__viz_enterBlock",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94267447215520,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94267447601224,
+          "name": "__viz_callFunction",
+          "demangled": "__viz_callFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94267447663792,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

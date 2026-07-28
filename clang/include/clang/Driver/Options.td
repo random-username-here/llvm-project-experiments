@@ -8853,3 +8853,10 @@ def wasm_opt : Flag<["--"], "wasm-opt">,
   Group<m_Group>,
   HelpText<"Enable the wasm-opt optimizer (default)">,
   MarshallingInfoNegativeFlag<LangOpts<"NoWasmOpt">>;
+
+// TODO: use fsanitize-style 
+def fvisualize : Flag<["-"], "fvisualize">,
+  Group<f_Group>,
+  Visibility<[ClangOption, CC1Option]>,
+  HelpText<"Enable visualizer">,
+  MarshallingInfoFlag<CodeGenOpts<"EnableVisualizers">>;

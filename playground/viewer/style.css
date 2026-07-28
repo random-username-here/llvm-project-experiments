@@ -1,0 +1,196 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+main { display: flex; }
+
+.message { padding: 3em 5em; }
+.error { color: red; }
+
+.area {
+    flex-grow: 1;
+    background: #eee;
+    height: 100vh;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.area .panzoom {
+    width: 100%;
+    height: 100%;
+}
+
+.side {
+    flex-shrink: 0;
+    width: min(30em, 30%);
+    border-left: 1px solid #aaa;
+    padding: 1em;
+    background: #fff;
+    height: 100vh;
+    overflow-y: scroll;
+    box-sizing: border-box;
+}
+
+.side h2 {
+    margin: 0.5em 0;
+    font-size: 1em;
+    color: #888;
+    display: flex;
+}
+
+.side h2::after, .side h2::before {
+    content: '';
+    display: block;
+    border-bottom: 1px solid #888;
+    align-self: center;
+}
+
+.side h2::before { margin-right: 1em; width: 3em; }
+.side h2::after { margin-left: 1em; flex-grow: 1; }
+
+.side h3 {
+    font: inherit;
+    margin: 0;
+}
+
+button {
+    font: inherit;
+    padding: 0.2em 0.5em;
+    border-radius: 4px;
+    border-style: solid;
+}
+button.another-file {
+    position: fixed;
+    top: 1em;
+    left: 1em;
+    z-index: 100;
+}
+
+details { padding-left: 1.5em; }
+summary { font-weight: bold; margin-left: -1.5em; }
+
+label input[type=checkbox], label input[type=radio] { margin-right: 0.5em; }
+label { padding: 0.1em 0 0.1em 0.5em; display: block; }
+
+.canvas-box { width: 100%; height: 100%; }
+
+.graph {
+    position: relative;
+    --real-px: max(1px, calc(1px / var(--scale, 1)));
+}
+
+.graph > svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.graph .node {
+    border: var(--real-px, 1px) solid #000;
+    border-radius: 4px;
+    position: absolute;
+    top: calc(var(--y) * 1px);
+    left: calc(var(--x) * 1px);
+    width: calc(var(--w) * 1px);
+    height: calc(var(--h) * 1px);
+    box-sizing: border-box;
+}
+
+.graph .label {
+    position: absolute;
+    top: calc(var(--y) * 1px + 1ex - 1cap - 1px);
+    left: calc(var(--x) * 1px - 1px); /* 1px because border */
+    width: max-content;
+    max-width: 400px;
+}
+
+.graph path.edge {
+    stroke: black;
+    stroke-width: var(--real-px);
+    fill: none;
+    marker-end: url(#arrow);
+}
+
+.graph path.edge.flow {
+    stroke-width: calc(2 * var(--real-px, 1px));
+}
+
+.graph path.edge.call {
+    stroke-dasharray: 4px 4px;
+}
+
+.graph path.edge.data {
+    stroke: #888;
+}
+
+.graph .node.function {
+    background: #0001;
+}
+
+.graph .node.arg {
+    background: #ddf;
+}
+
+.graph .node.block {
+    background: #0001;
+}
+
+.graph .node.instruction {
+    background: #fff;
+}
+
+.graph .node.instruction.dead {
+    background: #fdd;
+}
+
+.instr-card {
+    padding-top: calc(1cap - 1ex);
+}
+.instr-card .source {
+    padding: 7px 10px;
+    margin-left: -10px;
+    margin-right: -10px;
+    margin-top: -7px;
+    display: block;
+    border-bottom: 1px solid #888;
+    overflow-wrap: break-word;
+}
+.instr-card .source:last-child {
+    margin-bottom: -7px;
+    border-bottom: 0px;
+}
+
+.instr-card .vals {
+    max-height: 200px;
+    overflow-y: scroll;
+    scrollbar-color: #888 transparent;
+}
+.instr-card table {
+    width: 100%;
+    font-size: 0.9em;
+}
+
+.instr-card .vals pre {
+    margin: 0;
+    margin-top: 0.5em;
+    white-space: pre-wrap;
+}
+
+table th {
+    font: inherit;
+    font-weight: bold;
+    text-align: left;
+}
+
+code { font-size: 1.1em; }
+.t-vreg { color: blue; }
+.t-num { color: maroon; }
+.t-op { color: #888; }
+.t-global { color: darkcyan; }
+.t-type { color: darkgreen; }
+.t-instr { font-weight: bold; }
+
+.funcname { font-family: monospace; }
+.funcname.unimpl { color: #888; }

@@ -1,0 +1,746 @@
+{
+  "modules": [
+    {
+      "name": "../playground/samples/simple-interfunc.c",
+      "functions": [
+        {
+          "id": 94421598535576,
+          "name": "main",
+          "demangled": "main",
+          "implemented": true,
+          "runs": [
+            {"begin": 1, "end": 56, "caller": null, "callerFunction": null}
+          ],
+          "args": [
+            
+          ],
+          "entry": 94421599183232,
+          "blocks": [
+            {
+              "id": 94421599183232,
+              "idx": 0,
+              "name": "entry",
+              "uses": [],
+              "enteredAt": [2],
+              "instructions": [
+                {
+                  "id": 94421599132176,
+                  "idx": 0,
+                  "vreg": "retval",
+                  "instName": "alloca",
+                  "repr": "%retval = alloca i32, align 4",
+                  "uses": [94421599353328],
+                  "vals": [{"value": "0x7fffa4967a7c", "time": 3}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599183008,
+                  "idx": 1,
+                  "vreg": "N",
+                  "instName": "alloca",
+                  "repr": "%N = alloca i32, align 4",
+                  "uses": [94421599668016, 94421599667728],
+                  "vals": [{"value": "0x7fffa4967a78", "time": 4}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599353328,
+                  "idx": 2,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i32 0, ptr %retval, align 4",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94421599132176
+                  ]
+                },
+                {
+                  "id": 94421599667728,
+                  "idx": 3,
+                  "vreg": "call",
+                  "instName": "call",
+                  "repr": "%call = call i32 (ptr, ...) @__isoc23_scanf(ptr noundef @.str, ptr noundef %N)",
+                  "uses": [],
+                  "vals": [{"value": "1", "time": 5}],
+                  "instArgs": [
+                    null,
+                    94421599183008,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599668016,
+                  "idx": 4,
+                  "vreg": "%0",
+                  "instName": "load",
+                  "repr": "%0 = load i32, ptr %N, align 4",
+                  "uses": [94421599668928],
+                  "vals": [{"value": "15", "time": 6}],
+                  "instArgs": [
+                    94421599183008
+                  ]
+                },
+                {
+                  "id": 94421599668928,
+                  "idx": 5,
+                  "vreg": "call1",
+                  "instName": "call",
+                  "repr": "%call1 = call noundef i32 @_ZL5checki(i32 noundef %0)",
+                  "uses": [94421599669120],
+                  "vals": [{"value": "0", "time": 50}],
+                  "instArgs": [
+                    94421599668016,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599669120,
+                  "idx": 6,
+                  "vreg": "tobool",
+                  "instName": "icmp",
+                  "repr": "%tobool = icmp ne i32 %call1, 0",
+                  "uses": [94421599669920, 94421599669264],
+                  "vals": [{"value": "0", "time": 51}],
+                  "instArgs": [
+                    94421599668928,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599669264,
+                  "idx": 7,
+                  "vreg": "%1",
+                  "instName": "zext",
+                  "repr": "%1 = zext i1 %tobool to i64",
+                  "uses": [],
+                  "vals": [{"value": "0", "time": 52}],
+                  "instArgs": [
+                    94421599669120
+                  ]
+                },
+                {
+                  "id": 94421599669920,
+                  "idx": 8,
+                  "vreg": "cond",
+                  "instName": "select",
+                  "repr": "%cond = select i1 %tobool, ptr @.str.2, ptr @.str.3",
+                  "uses": [94421599670304],
+                  "vals": [{"value": "0x55fffc3aa00f", "time": 53}],
+                  "instArgs": [
+                    94421599669120,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599670304,
+                  "idx": 9,
+                  "vreg": "call2",
+                  "instName": "call",
+                  "repr": "%call2 = call i32 (ptr, ...) @printf(ptr noundef @.str.1, ptr noundef %cond)",
+                  "uses": [],
+                  "vals": [{"value": "3", "time": 54}],
+                  "instArgs": [
+                    null,
+                    94421599669920,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599670624,
+                  "idx": 10,
+                  "vreg": "<badref>",
+                  "instName": "ret",
+                  "repr": "ret i32 0",
+                  "uses": [],
+                  "vals": [{"value": "0", "time": 55}],
+                  "instArgs": [
+                    null
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 94421598536008,
+          "name": "__isoc23_scanf",
+          "demangled": "__isoc23_scanf",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421599358128,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94421599668248,
+          "name": "printf",
+          "demangled": "printf",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421599390736,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94421599668600,
+          "name": "_ZL5checki",
+          "demangled": "check(int)",
+          "implemented": true,
+          "runs": [
+            {"begin": 8, "end": 49, "caller": 94421599668928, "callerFunction": "main"}
+          ],
+          "args": [
+            {
+              "id": 94421599669776,
+              "idx": 0,
+              "name": "N",
+              "uses": [94421599673264],
+              "vals": [{"value": "15", "time": 7}]
+            }
+          ],
+          "entry": 94421599469520,
+          "blocks": [
+            {
+              "id": 94421599469520,
+              "idx": 0,
+              "name": "entry",
+              "uses": [],
+              "enteredAt": [9],
+              "instructions": [
+                {
+                  "id": 94421599673104,
+                  "idx": 0,
+                  "vreg": "N.addr",
+                  "instName": "alloca",
+                  "repr": "%N.addr = alloca i32, align 4",
+                  "uses": [94421599681680, 94421599678672, 94421599673264],
+                  "vals": [{"value": "0x7fffa4967a3c", "time": 10}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599673264,
+                  "idx": 1,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i32 %N, ptr %N.addr, align 4",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94421599673104
+                  ]
+                },
+                {
+                  "id": 94421599678672,
+                  "idx": 2,
+                  "vreg": "%0",
+                  "instName": "load",
+                  "repr": "%0 = load i32, ptr %N.addr, align 4",
+                  "uses": [94421599680928],
+                  "vals": [{"value": "15", "time": 11}],
+                  "instArgs": [
+                    94421599673104
+                  ]
+                },
+                {
+                  "id": 94421599680928,
+                  "idx": 3,
+                  "vreg": "call",
+                  "instName": "call",
+                  "repr": "%call = call noundef i32 @_ZL7dividesii(i32 noundef %0, i32 noundef 3)",
+                  "uses": [94421599681120],
+                  "vals": [{"value": "1", "time": 25}],
+                  "instArgs": [
+                    94421599678672,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599681120,
+                  "idx": 4,
+                  "vreg": "tobool",
+                  "instName": "icmp",
+                  "repr": "%tobool = icmp ne i32 %call, 0",
+                  "uses": [94421599681328],
+                  "vals": [{"value": "-1", "time": 26}],
+                  "instArgs": [
+                    94421599680928,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599681328,
+                  "idx": 5,
+                  "vreg": "<badref>",
+                  "instName": "br",
+                  "repr": "br i1 %tobool, label %land.rhs, label %land.end",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    94421599681120,
+                    null,
+                    null
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 94421599678816,
+              "idx": 1,
+              "name": "land.rhs",
+              "uses": [94421599681328],
+              "enteredAt": [27],
+              "instructions": [
+                {
+                  "id": 94421599681680,
+                  "idx": 0,
+                  "vreg": "%1",
+                  "instName": "load",
+                  "repr": "%1 = load i32, ptr %N.addr, align 4",
+                  "uses": [94421599681888],
+                  "vals": [{"value": "15", "time": 28}],
+                  "instArgs": [
+                    94421599673104
+                  ]
+                },
+                {
+                  "id": 94421599681888,
+                  "idx": 1,
+                  "vreg": "add",
+                  "instName": "add",
+                  "repr": "%add = add nsw i32 %1, 4",
+                  "uses": [94421599682144],
+                  "vals": [{"value": "19", "time": 29}],
+                  "instArgs": [
+                    94421599681680,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599682144,
+                  "idx": 2,
+                  "vreg": "call1",
+                  "instName": "call",
+                  "repr": "%call1 = call noundef i32 @_ZL7dividesii(i32 noundef %add, i32 noundef 13)",
+                  "uses": [94421599682336],
+                  "vals": [{"value": "0", "time": 43}],
+                  "instArgs": [
+                    94421599681888,
+                    null,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599682336,
+                  "idx": 3,
+                  "vreg": "tobool2",
+                  "instName": "icmp",
+                  "repr": "%tobool2 = icmp ne i32 %call1, 0",
+                  "uses": [94421599681416],
+                  "vals": [{"value": "0", "time": 44}],
+                  "instArgs": [
+                    94421599682144,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599682480,
+                  "idx": 4,
+                  "vreg": "<badref>",
+                  "instName": "br",
+                  "repr": "br label %land.end",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null
+                  ]
+                }
+              ]
+            },
+            {
+              "id": 94421599661312,
+              "idx": 2,
+              "name": "land.end",
+              "uses": [94421599682480, 94421599681328],
+              "enteredAt": [46],
+              "instructions": [
+                {
+                  "id": 94421599681416,
+                  "idx": 0,
+                  "vreg": "%2",
+                  "instName": "phi",
+                  "repr": "%2 = phi i1 [ false, %entry ], [ %tobool2, %land.rhs ]",
+                  "uses": [94421599682592],
+                  "vals": [{"value": "0", "time": 45}],
+                  "instArgs": [
+                    null,
+                    94421599682336
+                  ]
+                },
+                {
+                  "id": 94421599682592,
+                  "idx": 1,
+                  "vreg": "conv",
+                  "instName": "zext",
+                  "repr": "%conv = zext i1 %2 to i32",
+                  "uses": [94421599683152],
+                  "vals": [{"value": "0", "time": 47}],
+                  "instArgs": [
+                    94421599681416
+                  ]
+                },
+                {
+                  "id": 94421599683152,
+                  "idx": 2,
+                  "vreg": "<badref>",
+                  "instName": "ret",
+                  "repr": "ret i32 %conv",
+                  "uses": [],
+                  "vals": [{"value": "0", "time": 48}],
+                  "instArgs": [
+                    94421599682592
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 94421599670712,
+          "name": "_ZL7dividesii",
+          "demangled": "divides(int, int)",
+          "implemented": true,
+          "runs": [
+            {"begin": 14, "end": 24, "caller": 94421599680928, "callerFunction": "_ZL5checki"},
+            {"begin": 32, "end": 42, "caller": 94421599682144, "callerFunction": "_ZL5checki"}
+          ],
+          "args": [
+            {
+              "id": 94421599673456,
+              "idx": 0,
+              "name": "A",
+              "uses": [94421599684912],
+              "vals": [{"value": "15", "time": 12}, {"value": "19", "time": 30}]
+            },
+            {
+              "id": 94421599673496,
+              "idx": 1,
+              "name": "B",
+              "uses": [94421599688864],
+              "vals": [{"value": "3", "time": 13}, {"value": "13", "time": 31}]
+            }
+          ],
+          "entry": 94421599469728,
+          "blocks": [
+            {
+              "id": 94421599469728,
+              "idx": 0,
+              "name": "entry",
+              "uses": [],
+              "enteredAt": [15, 33],
+              "instructions": [
+                {
+                  "id": 94421599683024,
+                  "idx": 0,
+                  "vreg": "A.addr",
+                  "instName": "alloca",
+                  "repr": "%A.addr = alloca i32, align 4",
+                  "uses": [94421599688992, 94421599684912],
+                  "vals": [{"value": "0x7fffa49679ec", "time": 16}, {"value": "0x7fffa49679ec", "time": 34}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599688672,
+                  "idx": 1,
+                  "vreg": "B.addr",
+                  "instName": "alloca",
+                  "repr": "%B.addr = alloca i32, align 4",
+                  "uses": [94421599689120, 94421599688864],
+                  "vals": [{"value": "0x7fffa49679e8", "time": 17}, {"value": "0x7fffa49679e8", "time": 35}],
+                  "instArgs": [
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599684912,
+                  "idx": 2,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i32 %A, ptr %A.addr, align 4",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94421599683024
+                  ]
+                },
+                {
+                  "id": 94421599688864,
+                  "idx": 3,
+                  "vreg": "<badref>",
+                  "instName": "store",
+                  "repr": "store i32 %B, ptr %B.addr, align 4",
+                  "uses": [],
+                  "vals": [],
+                  "instArgs": [
+                    null,
+                    94421599688672
+                  ]
+                },
+                {
+                  "id": 94421599688992,
+                  "idx": 4,
+                  "vreg": "%0",
+                  "instName": "load",
+                  "repr": "%0 = load i32, ptr %A.addr, align 4",
+                  "uses": [94421599675168],
+                  "vals": [{"value": "15", "time": 18}, {"value": "19", "time": 36}],
+                  "instArgs": [
+                    94421599683024
+                  ]
+                },
+                {
+                  "id": 94421599689120,
+                  "idx": 5,
+                  "vreg": "%1",
+                  "instName": "load",
+                  "repr": "%1 = load i32, ptr %B.addr, align 4",
+                  "uses": [94421599675168],
+                  "vals": [{"value": "3", "time": 19}, {"value": "13", "time": 37}],
+                  "instArgs": [
+                    94421599688672
+                  ]
+                },
+                {
+                  "id": 94421599675168,
+                  "idx": 6,
+                  "vreg": "rem",
+                  "instName": "srem",
+                  "repr": "%rem = srem i32 %0, %1",
+                  "uses": [94421599689312],
+                  "vals": [{"value": "0", "time": 20}, {"value": "6", "time": 38}],
+                  "instArgs": [
+                    94421599688992,
+                    94421599689120
+                  ]
+                },
+                {
+                  "id": 94421599689312,
+                  "idx": 7,
+                  "vreg": "cmp",
+                  "instName": "icmp",
+                  "repr": "%cmp = icmp eq i32 %rem, 0",
+                  "uses": [94421599689456],
+                  "vals": [{"value": "-1", "time": 21}, {"value": "0", "time": 39}],
+                  "instArgs": [
+                    94421599675168,
+                    null
+                  ]
+                },
+                {
+                  "id": 94421599689456,
+                  "idx": 8,
+                  "vreg": "conv",
+                  "instName": "zext",
+                  "repr": "%conv = zext i1 %cmp to i32",
+                  "uses": [94421599689760],
+                  "vals": [{"value": "1", "time": 22}, {"value": "0", "time": 40}],
+                  "instArgs": [
+                    94421599689312
+                  ]
+                },
+                {
+                  "id": 94421599689760,
+                  "idx": 9,
+                  "vreg": "<badref>",
+                  "instName": "ret",
+                  "repr": "ret i32 %conv",
+                  "uses": [],
+                  "vals": [{"value": "1", "time": 23}, {"value": "0", "time": 41}],
+                  "instArgs": [
+                    94421599689456
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": 94421599689848,
+          "name": "__viz_registerModule",
+          "demangled": "__viz_registerModule",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421599680192,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94421599689992,
+          "name": "__viz_logValue_int64",
+          "demangled": "__viz_logValue_int64",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421598537664,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94421598537704,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94421599391160,
+          "name": "__viz_logValue_ptr",
+          "demangled": "__viz_logValue_ptr",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421599243680,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94421599243720,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94421599410616,
+          "name": "__viz_enterFunction",
+          "demangled": "__viz_enterFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421599090064,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94421599411272,
+          "name": "__viz_exitFunction",
+          "demangled": "__viz_exitFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421598538336,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            },
+            {
+              "id": 94421598538376,
+              "idx": 1,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94421599280824,
+          "name": "__viz_enterBlock",
+          "demangled": "__viz_enterBlock",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421599680144,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        },
+        {
+          "id": 94421599281064,
+          "name": "__viz_callFunction",
+          "demangled": "__viz_callFunction",
+          "implemented": false,
+          "runs": [
+            
+          ],
+          "args": [
+            {
+              "id": 94421599680240,
+              "idx": 0,
+              "name": "",
+              "uses": [],
+              "vals": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
